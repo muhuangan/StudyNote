@@ -27,4 +27,4 @@ archived: false
     3. 高优先级任务必须适时阻塞或延时, 否则低优先级任务连同回收已删任务内存的空闲任务一起饿死
 5. 删除: vTaskDelete 删除指定任务或任务自身, 被删任务的栈与控制块由空闲任务回收, 不能长期使空闲任务得不到运行
 6. 任务通知: 每个任务自带一个通知值, xTaskNotify 发送, ulTaskNotifyTake 接收, 相比队列与二值信号量更快且不占额外内存, 适合一对一通知; 每个任务只有一个通知槽, 多个来源同时使用会互相干扰
-7. 句柄: 创建时末参数回传任务句柄, vTaskSuspend、vTaskDelete、vTaskPrioritySet 等按句柄操作任务
+7. 句柄: 创建时末参数回传任务句柄, vTaskSuspend, vTaskDelete, vTaskPrioritySet 等按句柄操作任务
