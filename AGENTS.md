@@ -1,16 +1,18 @@
 # StudyNote
 
-个人中文学习笔记仓库(Obsidian vault, Syncthing 同步). 纯 Markdown, 无构建/测试/lint 脚本, 也无 CI. 改动后的验证手段: prettier 格式化、链接可达性、GitHub/Obsidian 渲染检查.
+个人中文学习笔记仓库(Obsidian vault). 纯 Markdown, 无构建/测试/lint 脚本, 也无 CI. 改动后的验证手段: prettier 格式化、链接可达性、GitHub/Obsidian 渲染检查.
 
 规则优先级: 本文件优先于 AI 助手使用的通用 skill 与全局 AGENTS.md. 若冲突, 以本文件为准.
+
+所有纳入 git 管理的内容必须泛化, 面向所有设备与协作者: 不写本机路径, 工具安装位置, 本机 shell 或同步方式, 也不写会随时间变化的笔记数量, 索引数量等统计信息; 这类设备相关或时效性信息只放在本地配置或临时沟通中.
 
 ## 结构
 
 - `README.md` — 总目录, 链接到各书索引.
-- `notes/<书名>.md` — 9 个索引文件(高等数学、概率论、电磁场与波、复变函数、大学物理、数据结构、STM32、数电、Robo Master电控); `notes/` 下其余 424 个 `.md` 是原子子笔记, `提问的智慧.md` 是单文件笔记.
+- `notes/<书名>.md` — 各书索引文件; `notes/` 下其余 `.md` 为原子子笔记, `提问的智慧.md` 是单文件笔记.
 - `resources/` — 图片, 子笔记中以 `../resources/...` 引用.
 - `templates/笔记模板.md` — Obsidian 模板, 只含 frontmatter 骨架.
-- `.obsidian/`、`.stfolder/`、`.stignore`、`.workbuddy/` 被 gitignore, 其改动不入库.
+- `.obsidian/`, `.workbuddy/` 被 gitignore, 其改动不入库.
 
 ## 笔记模板
 
@@ -71,11 +73,7 @@ archived: false
 ## 格式化
 
 - 仓库使用 prettier, 配置为根目录 `.prettierrc`(`tabWidth: 4`, 与 4 空格列表缩进对应).
-- **每个文件写完都要用 prettierd 格式化一遍**, 并确认再次运行输出 0 diff(幂等). 本机 prettierd 由 nvim mason 提供, 不在 PATH 中, 且不支持 `--write`, 用法为 stdin 管道:
-
-```bash
-cat 文件 | ~/.local/share/nvim/mason/bin/prettierd 文件 > tmp && [ -s tmp ] && mv tmp 文件
-```
+- **每个文件写完都要用 prettier 格式化一遍**, 并确认再次运行输出 0 diff (幂等). 使用 `prettier --write --config .prettierrc <文件>`; 若某设备只有 prettierd, 按其 stdin 管道方式调用.
 
 ## 提交
 
@@ -85,6 +83,6 @@ Conventional Commits + 中文描述, scope 用文件名, 例如: `docs(泰勒公
 
 ## Shell 注意
 
-- 文件名含中文及特殊字符(`!`、`Σ-Δ`、`+`), shell 中一律加引号; 批量处理用 `find -print0` / `git -c core.quotepath=off ls-files -z`.
-- 本机 shell 为 zsh, 字符串变量不会自动单词拆分, 循环列表要用数组.
+- 文件名含中文及特殊字符(`!`, `Σ-Δ`, `+`), shell 中一律加引号; 批量处理用 `find -print0` / `git -c core.quotepath=off ls-files -z`.
+- 在 zsh 下字符串变量不会自动单词拆分, 循环列表要用数组.
 - `.gitattributes` 强制所有文本与 `*.md` 为 LF.
