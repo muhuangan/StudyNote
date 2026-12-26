@@ -46,8 +46,8 @@ CMOS 反相器由一个 PMOS 管和一个 NMOS 管**互补串联**构成, 两管
 | AB 段 | $v_I < V_{thN}$                      | NMOS 截止, PMOS 导通(线性区) | $v_O = V_{DD}$   |                      |                |
 | BC 段 | $V_{thN} \le v_I < \frac{V_{DD}}{2}$ | NMOS 饱和, PMOS 线性         | $v_O$ 开始下降   |                      |                |
 | CD 段 | $v_I \approx \frac{V_{DD}}{2}$       | 两管均饱和                   | 转折区, 增益最大 |                      |                |
-| DE 段 | $\frac{V_{DD}}{2} < v_I \le V_{DD} - | V_{thP}                      | $                | NMOS 线性, PMOS 饱和 | $v_O$ 继续下降 |
-| EF 段 | $v_I > V_{DD} -                      | V_{thP}                      | $                | NMOS 导通, PMOS 截止 | $v_O = 0$      |
+| DE 段 | $\frac{V*{DD}}{2} < v_I \le V*{DD} - | V\_{thP}                     | $                | NMOS 线性, PMOS 饱和 | $v_O$ 继续下降 |
+| EF 段 | $v*I > V*{DD} -                      | V\_{thP}                     | $                | NMOS 导通, PMOS 截止 | $v_O = 0$      |
 
 **转折电压** $V_{TH}$(即 $v_O = v_I$ 的点):
 
