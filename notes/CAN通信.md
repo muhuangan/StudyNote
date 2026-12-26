@@ -21,4 +21,4 @@ tags:
 
 ## 相关笔记
 
-- 跨书参考: [常用总线标准](./常用总线标准.md)
+- 跨书参考: [AMBA, PCI, PCI-E与UART总线标准](./AMBA与PCI及PCI-E和UART总线标准.md)
