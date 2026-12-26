@@ -3,7 +3,7 @@ created_at: "2026-12-25"
 updated_at: "2026-12-26"
 tags:
     - 嵌入式
-    - 计算机组成
+    - 微嵌
 archived: false
 ---
 
