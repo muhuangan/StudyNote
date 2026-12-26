@@ -2,6 +2,8 @@
 
 个人中文学习笔记仓库(Obsidian vault, Syncthing 同步). 纯 Markdown, 无构建/测试/lint 脚本, 也无 CI. 改动后的验证手段: prettier 格式化、链接可达性、GitHub/Obsidian 渲染检查.
 
+规则优先级: 本文件优先于 AI 助手使用的通用 skill 与全局 AGENTS.md. 若冲突, 以本文件为准.
+
 ## 结构
 
 - `README.md` — 总目录, 链接到各书索引.
@@ -78,6 +80,8 @@ cat 文件 | ~/.local/share/nvim/mason/bin/prettierd 文件 > tmp && [ -s tmp ] 
 ## 提交
 
 Conventional Commits + 中文描述, scope 用文件名, 例如: `docs(泰勒公式.md): 调整公式以适配 GitHub 渲染`.
+
+- AI 助手未经用户明确同意不得创建提交或推送. 用户明确同意后可创建符合上述规范的本地提交, 提交前先说明拟定提交信息. push 与合并仍需用户另行明确同意.
 
 ## Shell 注意
 
