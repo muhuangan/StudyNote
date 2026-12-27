@@ -1,6 +1,6 @@
 ---
-created_at: 2026-06-22
-updated_at: 2026-12-27
+created_at: "2026-06-22"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - STM32

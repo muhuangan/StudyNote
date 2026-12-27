@@ -1,6 +1,6 @@
 ---
-created_at: 2026-06-22
-updated_at: 2026-09-18
+created_at: "2026-06-22"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - STM32
@@ -14,17 +14,19 @@ archived: false
 1. 软件包下载
 
 ```bash
-sudo pacman -S cmake  //提供构建工具
-sudo pacman -S stlink //提供下载和调试功能
-paru -S visual-studio-code-bin //下载vscode,提供代码编写,调试,提供交叉编译工具
-paru -S stm32cubemx //图形化配置引脚功能
-paru -S archlinux-java-run //为stm32cubemx提供运行环境
+sudo pacman -S cmake # 提供构建工具
+sudo pacman -S stlink # 提供下载和调试功能
+paru -S visual-studio-code-bin # 下载 VS Code, 提供代码编写和调试
+paru -S stm32cubemx # 图形化配置引脚和外设
+paru -S archlinux-java-run # 为 STM32CubeMX 提供 Java 运行环境
 ```
 
-使用任意方式下载serial port assistant, 获得串口调试功能, 执行命令`sudo usermod -a -G uucp $USER`获得串口访问权限, 您可能需要重启以使该设置生效
+> `stm32cubemx` 和 `archlinux-java-run` 位于 AUR, 需要使用 `paru` 等 AUR 助手安装; `cmake` 和 `stlink` 可从官方仓库安装.
 
-2. vscode插件下载  
-   搜索STM32CubeIDE for Visual Studio Code, 下载发布者为STMicroelectronics的插件包
+使用任意方式下载串口调试助手(serial port assistant), 获得串口收发功能. 执行命令 `sudo usermod -a -G uucp $USER` 将当前用户加入 `uucp` 组以获得串口设备访问权限, 重新登录或重启后生效.
+
+2. VS Code 插件下载  
+   搜索 `STM32CubeIDE for Visual Studio Code`, 下载发布者为 STMicroelectronics 的插件包, 用于工程配置, 代码补全, 构建和调试.
 
 ## 相关笔记
 
