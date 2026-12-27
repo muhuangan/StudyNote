@@ -23,9 +23,10 @@ $$F(\omega) = \mathcal{F}\{f(t)\} = \int_{-\infty}^{\infty} f(t) e^{-i\omega t} 
 
 $$f(t) = \mathcal{F}^{-1}\{F(\omega)\} = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega) e^{i\omega t} \, d\omega$$
 
+- 在 $f(t)$ 的连续点, 反演公式收敛于 $f(t)$; 在第一类间断点收敛于左右极限的平均值.
 - $F(\omega)$ 一般是复函数, 可写成 $F(\omega)=|F(\omega)|e^{i\varphi(\omega)}$.
 - $|F(\omega)|$ 称为振幅频谱, $\varphi(\omega)$ 称为相角频谱.
-- 记号和归一化约定可能不同, 常见还有逆变换前系数为 $1/(2\pi)$ 或 $1/\sqrt{2\pi}$ 的写法, 使用时须与定义一致.
+- 记号和归一化约定可能不同: 本笔记采用正变换前无系数, 逆变换前乘 $1/(2\pi)$ 的约定; 常见还有正变换与逆变换前各乘 $1/\sqrt{2\pi}$ 的对称约定. 使用时须与定义一致.
 
 ## 常见变换
 

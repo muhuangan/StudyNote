@@ -21,7 +21,7 @@ $$F(s)=\mathcal{L}\{f(t)\}=\int_{0}^{\infty} f(t)e^{-st}\,dt$$
 
 Laplace 逆变换为:
 
-$$f(t)=\mathcal{L}^{-1}\{F(s)\}=\frac{1}{2\pi j}\int_{\beta-j\infty}^{\beta+j\infty}F(s)e^{st}\,ds$$
+$$f(t)=\mathcal{L}^{-1}\{F(s)\}=\frac{1}{2\pi i}\int_{\beta-i\infty}^{\beta+i\infty}F(s)e^{st}\,ds$$
 
 其中 $\beta$ 位于 $F(s)$ 的收敛域内.
 
@@ -34,9 +34,9 @@ $$|f(t)|\le Me^{ct}, \qquad t\ge 0$$
 则 $F(s)$ 在 $\operatorname{Re}s>c$ 时存在且解析, 该区域称为收敛域 (ROC).
 
 - 典型情况: $\operatorname{Re}s > c$; 不同函数的 ROC 不同.
-- 两个 Laplace 变换相加时, 收敛域取交集.
+- 两个 Laplace 变换相加时, 收敛域一般取二者收敛域的交集; 若发生零极点相消, 收敛域可能扩大.
 - 与 Fourier 变换相比, 因子 $e^{-\sigma t}$ 提供了更强的衰减, 因此指数增长信号 $e^{\alpha t}u(t)$ 在 $\operatorname{Re}s>\alpha$ 时仍可变换; Fourier 变换要求绝对可积, 条件更强.
-- 常用函数 $u(t)$, $\cos kt$, $t^m$, 指数函数均满足 Laplace 存在条件.
+- 常用函数 $u(t)$, $\cos kt$, $t^m$ ($m\ge0$), $e^{at}$ 等均满足 Laplace 存在条件.
 
 ## 常见变换表
 
@@ -50,9 +50,11 @@ $$|f(t)|\le Me^{ct}, \qquad t\ge 0$$
 | $\delta(t)$     | $1$                  | 全平面                                  |
 | $\delta(t-t_0)$ | $e^{-st_0}$          | 全平面                                  |
 
+表中 $\delta$ 函数两行按广义函数意义理解, 其中 $\delta(t-t_0)$ 需 $t_0\ge0$.
+
 ## 例题
 
-**例 1**: 求 $f(t)=e^{at}$ 的 Laplace 变换及其收敛域.
+**例 1**: 求 $f(t)=e^{at}u(t)$ 的 Laplace 变换及其收敛域.
 
 答:
 
