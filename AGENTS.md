@@ -8,10 +8,10 @@
 
 ## 结构
 
-- `README.md` — 总目录, 链接到各书索引.
-- `notes/<书名>.md` — 各书索引文件; `notes/` 下其余 `.md` 为原子子笔记, `提问的智慧.md` 是单文件笔记.
-- `resources/` — 图片, 子笔记中以 `../resources/...` 引用.
-- `templates/笔记模板.md` — Obsidian 模板, 只含 frontmatter 骨架.
+- `README.md`: 总目录, 链接到各书索引.
+- `notes/<书名>.md`: 各书索引文件; `notes/` 下其余 `.md` 为原子子笔记, `提问的智慧.md` 是单文件笔记.
+- `resources/`: 图片, 子笔记中以 `../resources/...` 引用.
+- `templates/笔记模板.md`: Obsidian 模板, 只含 frontmatter 骨架.
 - `.obsidian/`, `.workbuddy/` 被 gitignore, 其改动不入库.
 
 ## 笔记模板
