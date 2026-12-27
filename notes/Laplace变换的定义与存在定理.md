@@ -69,3 +69,8 @@ $$F(s)=\int_0^{\infty} e^{at}e^{-st}\,dt=\int_0^{\infty}e^{-(s-a)t}\,dt=\frac{1}
 - Laplace 变换定义, 逆变换形式和收敛域.
 - 存在定理的指数增长条件.
 - 常见函数的 Laplace 变换表.
+
+## 相关笔记
+
+- 相关: [Laplace 变换的性质与应用](./Laplace变换的性质与应用.md)
+- 数学工具: [复变函数](./复变函数.md)
