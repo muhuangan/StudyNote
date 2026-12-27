@@ -1,5 +1,5 @@
 ---
-created_at: 2026-06-22
+created_at: "2026-06-22"
 updated_at: "2026-12-27"
 tags:
     - 嵌入式
@@ -17,7 +17,7 @@ archived: false
 
 以 STM32F103C8T6 和 HAL 库为基础, 使用 STM32CubeMX 和 VS Code 配合 CMake 工具链, 在 Arch Linux 上开发, 开发板为 STM32F103C8T6 最小系统板.
 
-本笔记主要参考这个[视频教程](https://www.bilibili.com/video/BV16J4m1w7HB?vd_source=c8cd7191b3d178cf10b977901b2d6df4&spm_id_from=333.788.videopod.sections)
+本笔记主要参考这个[视频教程](https://www.bilibili.com/video/BV16J4m1w7HB)
 
 ## 1. 开发环境配置
 
@@ -51,7 +51,7 @@ archived: false
 
 ## 6. SPI
 
-- 6.1 [总线结构](./总线结构.md)
+- 6.1 [SPI 总线结构与主从连接](./SPI总线结构与主从连接.md)
 - 6.2 [SPI 通信的五个参数](./SPI通信的五个参数.md)
 
 ## 7. 中断

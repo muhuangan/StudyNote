@@ -1,6 +1,6 @@
 ---
 created_at: "2026-10-03"
-updated_at: "2026-10-03"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - Robo_Master
@@ -20,15 +20,17 @@ archived: false
 
 $$u(t) = K_p e(t) + K_i \int_{0}^{t} e(\tau) \, \mathrm{d}\tau + K_d \frac{\mathrm{d}e(t)}{\mathrm{d}t}$$
 
-4. 数字算式(按采样周期 $T$ 离散):
+4. 数字算式(按采样周期 $T$ 离散, 积分用矩形法, 微分用后向差分):
 
-$$u(k) = K_p e(k) + K_i \sum_{j = 0}^{k} e(j) + K_d \left[ e(k) - e(k - 1) \right]$$
+$$u(k) = K_p e(k) + K_i T \sum_{j = 0}^{k} e(j) + \frac{K_d}{T} \left[ e(k) - e(k - 1) \right]$$
+
+    实际代码常把 $T$ 吸收进离散系数, 记 $K_i' = K_i T$, $K_d' = K_d / T$; 把上式与增量式中的 $K_i T$ 整体记作 $K_i'$, $K_d / T$ 整体记作 $K_d'$, 就得到常见的不含 $T$ 的离散形式.
 
 5. 位置式与增量式
     1. 位置式: 直接输出 $u(k)$, 计算依赖全部历史误差, 重启, 切换或积分饱和时输出易跳变
-    2. 增量式: 输出控制量的增量 $\Delta u(k) = u(k) - u(k - 1)$, 只与最近几次误差有关, 无累加项, 限幅与无扰切换更容易
+    2. 增量式: 输出控制量的增量 $\Delta u(k) = u(k) - u(k - 1)$, 只与最近几次误差有关, 无累加项, 便于限幅与手动/自动无扰切换; 若执行器需要绝对量, 仍要累加输出
     3. 增量式算式:
 
-$$\Delta u(k) = K_p \left[ e(k) - e(k - 1) \right] + K_i e(k) + K_d \left[ e(k) - 2 e(k - 1) + e(k - 2) \right]$$
+$$\Delta u(k) = K_p \left[ e(k) - e(k - 1) \right] + K_i T e(k) + \frac{K_d}{T} \left[ e(k) - 2 e(k - 1) + e(k - 2) \right]$$
 
 6. 工程地位: 结构简单, 不需模型, 鲁棒性好, 是电机, 温度, 飞行器等控制中应用最广的算法
