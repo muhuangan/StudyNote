@@ -33,38 +33,21 @@ $$\nabla f(x) = \begin{pmatrix} \frac{\partial f}{\partial x_1} \\ \vdots \\ \fr
 - 常见公式:
     - $\nabla_x (a^T x) = a$;
     - $\nabla_x (x^T A x) = (A + A^T)x$, 当 $A$ 对称时为 $2Ax$;
-    - $\nabla_x \|x\|_2^2 = 2x$;
-    - $\nabla_x \|Ax-b\|_2^2 = 2A^T(Ax-b)$.
+    - $\nabla_x \|x\|_2^2 = 2x$.
+- 最小二乘梯度 (含向量与矩阵变量) 统一见 [矩阵微分法](./矩阵微分法.md).
 
-## 矩阵函数的梯度矩阵
+## 反向传播中的链式法则
 
-设 $f: \mathbb{R}^{m \times n} \to \mathbb{R}$ 是矩阵变量的标量函数. 定义梯度矩阵
+全连接层 $Z = W X + b$ 的标量损失 $L$ 对 $W$ 的梯度可由链式法则写成矩阵乘积形式, 这是神经网络反向传播的核心; 多层网络中每个权重矩阵的偏导按层传播. 矩阵乘法的链式法则中矩阵顺序不能交换, 需要注意转置和维数匹配.
 
-$$\nabla_X f(X) = \begin{pmatrix} \frac{\partial f}{\partial x_{11}} & \dots & \frac{\partial f}{\partial x_{1n}} \\ \vdots & \ddots & \vdots \\ \frac{\partial f}{\partial x_{m1}} & \dots & \frac{\partial f}{\partial x_{mn}} \end{pmatrix}$$
+## 矩阵变量函数与最小二乘
 
-与 $X$ 同形, 满足
-
-$$df = \sum_{i,j} \frac{\partial f}{\partial x_{ij}} dx_{ij} = \operatorname{tr}\left((\nabla_X f)^T dX\right)$$
-
-- $f(X) = a^T X b$: $\nabla_X f = a b^T$.
-- $f(X) = \operatorname{tr}(A X)$: $\nabla_X f = A^T$.
-- $f(X) = \|X\|_F^2 = \operatorname{tr}(X^T X)$: $\nabla_X f = 2X$.
-- $f(X) = \frac{1}{2}\|AX-b\|_F^2$: $\nabla_X f = A^T(AX-b)$.
-
-## 线性回归与网络训练中的梯度
-
-- 线性回归损失: $J(w) = \frac{1}{2m}\|Xw-y\|_2^2 + \frac{\lambda}{2}\|w\|_2^2$; 梯度
-
-$$\nabla_w J(w) = \frac{1}{m} X^T(Xw-y) + \lambda w$$
-
-令梯度为 0 得正规方程 $(X^T X + m\lambda I)w = X^T y$ (取决于正则项系数定义).
-
-- 全连接层 $Z = W X + b$, 标量损失 $L$ 对 $W$ 的梯度可由链式法则写成矩阵乘积形式, 这是神经网络反向传播的核心; L 层网络中每个权重矩阵的偏导按层传播.
+矩阵变量 $X$ 的标量函数 $f(X)$ 的梯度矩阵与 $X$ 同形. 其定义, 由微分提取梯度的规则, 典型函数 (线性函数, 迹, Frobenius 范数平方, 最小二乘损失) 的梯度, 以及最小二乘与线性回归的正规方程统一在 [矩阵微分法](./矩阵微分法.md) 维护, 本文不再重复推导.
 
 ## 易错点
 
 - 混淆 Jacobian 的行列布局; 一种常见约定是 $m \times n$ 且第 $i$ 行为 $f_i$ 的梯度.
-- 对矩阵变量求导时忽略形状和转置; 最好用微分 $df = \operatorname{tr}(G^T dX)$ 反推 $\nabla_X f$.
+- 对矩阵变量求导时忽略形状和转置; 微分形式与转置约定见 [矩阵微分法](./矩阵微分法.md).
 - 矩阵乘法的链式法则中矩阵顺序不能交换; 需要注意转置和维数匹配.
 
 ## 相关笔记

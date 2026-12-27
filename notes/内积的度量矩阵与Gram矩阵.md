@@ -29,7 +29,7 @@ $G$ 称为这组基的度量矩阵或 Gram 矩阵. 它满足:
 
 $$\langle x,y\rangle=x^H G y, \qquad \|x\|^2=x^H G x.$$
 
-因此, 在给定基下, 内积完全由 Gram 矩阵决定. 度量矩阵把抽象的向量内积转化为坐标向量的矩阵二次型.
+因此, 在给定基下, 内积完全由 Gram 矩阵决定. 度量矩阵把抽象的向量内积转化为坐标向量的矩阵表达式 $x^H G y$ (实情形为双线性型, 复情形为 Hermitian 型). 这里沿用 2.2 节的内积约定 (对第一变元共轭线性, 对第二变元线性).
 
 ## 基变换下的变换
 
@@ -50,11 +50,11 @@ $$G'=P^H G P.$$
 
 **例 1**: 在 $\mathbb{R}^2$ 中取基 $e_1=(1,0)^T$, $e_2=(1,1)^T$, 内积为标准点积. 求 Gram 矩阵并计算坐标向量 $x=(1,0)^T$, $y=(0,1)^T$ (均指该基下坐标) 对应向量的内积.
 
-答: $g_{11}=e_1^Te_1=1$, $g_{12}=e_1^Te_2=1$, $g_{21}=1$, $g_{22}=e_2^Te_2=2$, 所以 $G=\begin{pmatrix}1&1\\1&2\end{pmatrix}$. 坐标向量对应实际向量 $x=e_1$, $y=e_2$, 内积 $x^H G y=\begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=1$ (正好等于 $e_1\cdot e_2=1$).
+答: $g_{11}=e_1^Te_1=1$, $g_{12}=e_1^Te_2=1$, $g_{21}=1$, $g_{22}=e_2^Te_2=2$, 所以 $G=\begin{pmatrix}1&1\\1&2\end{pmatrix}$. 坐标向量 $c_1=(1,0)^T$, $c_2=(0,1)^T$ 对应实际向量 $v=e_1$, $w=e_2$, 内积 $c_1^T G c_2=\begin{pmatrix}1&0\end{pmatrix}\begin{pmatrix}1&1\\1&2\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=1$ (正好等于 $e_1\cdot e_2=1$).
 
 **例 2**: 为什么 Gram 矩阵必须正定? 若 $G$ 不正定会怎样?
 
-答: 若存在非零坐标向量 $x$ 使 $x^H Gx\le 0$, 则对应非零向量 $\sum x_i e_i$ 的内积平方非正, 违反内积正定性; 因此内积的 Gram 矩阵必须 Hermitian 正定.
+答: 若存在非零坐标向量 $x$ 使 $x^H Gx\le 0$, 则对应非零向量 $v=\sum x_i e_i$ 满足 $\langle v,v\rangle=x^H Gx\le 0$, 违反内积的正定性; 因此内积的 Gram 矩阵必须 Hermitian 正定.
 
 ## 常见考点
 
