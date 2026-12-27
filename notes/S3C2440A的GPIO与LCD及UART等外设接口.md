@@ -11,7 +11,7 @@ archived: false
 
 # S3C2440A的GPIO, LED, 键盘, LCD, 触摸屏与UART, I2C, SPI, USB, CAN接口
 
-## GPIO 与基本人机交互
+## GPIO 与基本人机交互 **重点**
 
 - S3C2440A 提供 130 个多功能 GPIO[^gpio] 引脚, 大多数引脚可复用为普通输入/输出, 外部中断或专用接口信号.
 - 主要寄存器:
@@ -29,7 +29,7 @@ archived: false
 - 帧缓冲 (Frame Buffer) 存放在 SDRAM[^sdram] 中, LCD 控制器通过 DMA[^dma] 不断读取并刷新屏幕.
 - 触摸屏通常通过 ADC[^adc] 采集触点电压, 配合触摸屏控制逻辑和中断判断按下位置; 需要校准.
 
-## UART 接口
+## UART 接口 **重点**
 
 - S3C2440A 内置 3 个独立 UART[^uart] 模块: UART0, UART1, UART2; 每个 UART 可工作于中断方式或 DMA 方式.
 - UART0 主要寄存器:

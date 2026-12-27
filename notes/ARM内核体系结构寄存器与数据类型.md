@@ -11,7 +11,7 @@ archived: false
 
 # ARM内核体系结构, 寄存器与数据类型
 
-## ARM 内核的特点
+## ARM 内核的特点 **重点**
 
 - ARM[^arm] 是 32 位 RISC[^risc] 处理器内核, 具有固定长度指令, 加载/存储结构, 三地址数据处理指令, 大多数指令可条件执行等特点.
 - ARM7 内核采用 3 级流水线: 取指 (Fetch), 译码 (Decode), 执行 (Execute); 后续 ARM9 采用 5 级流水线.
@@ -21,7 +21,7 @@ archived: false
 - 使用 BX (Branch and Exchange) 或 BLX 指令切换状态: 目标寄存器最低位为 0 时进入 ARM 状态, 最低位为 1 时进入 Thumb 状态; CPSR[^cpsr] 的 T 位标识当前状态 (T=0 ARM, T=1 Thumb).
 - ARM7TDMI 中的后缀含义: T 表示支持 Thumb, D 表示调试 (Debug), M 表示增强乘法器 (Multiplier), I 表示内嵌在线仿真器 (ICE).
 
-## 编程模型与寄存器
+## 编程模型与寄存器 **重点**
 
 - 程序员可见寄存器包括 R0~R15, CPSR 和 SPSR[^spsr] (异常模式下).
 - R0~R12 为通用寄存器; 其中 R0~R7 是所有模式共用的; FIQ[^fiq] 模式有独立的 R8_fiq~R12_fiq.
@@ -30,7 +30,7 @@ archived: false
 - R15 为程序计数器 PC[^pc].
 - CPSR (Current Program Status Register, 当前程序状态寄存器) 保存条件标志, 中断禁止位, 状态位和模式位; 异常模式下 SPSR (Saved Program Status Register) 保存进入异常前的 CPSR.
 
-## PC 的特殊行为
+## PC 的特殊行为 **重点**
 
 由于 ARM 采用流水线, PC 总是指向当前正在执行的指令地址加上 8 字节 (ARM 状态) 或加上 4 字节 (Thumb 状态):
 
@@ -39,7 +39,7 @@ archived: false
 
 例: 在地址 `0x1000` 处有一条 ARM 指令, 执行时 PC 的值为 `0x1008`; 在 Thumb 状态下地址 `0x2000` 的指令, PC 值为 `0x2004`.
 
-## 数据类型与存储格式
+## 数据类型与存储格式 **重点**
 
 - 基本数据类型: 字节 (Byte, 8 位), 半字 (Halfword, 16 位), 字 (Word, 32 位); 支持有符号和无符号整数.
 - 存储器按字节编址, 32 位字需要 4 个字节; ARM 默认采用小端格式 (Little Endian), 也可配置为大端格式.

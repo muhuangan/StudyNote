@@ -11,7 +11,7 @@ archived: false
 
 # ARM Cortex系列与基于ARM内核的SoC系统设计
 
-## ARM 处理器系列
+## ARM 处理器系列 **重点**
 
 - 经典系列: ARM7 (ARM7TDMI, ARM720T 等, 3 级流水线), ARM9 (ARM920T, ARM940T 等, 5 级流水线, 部分带 MMU[^mmu] 和 cache), ARM11.
 - ARM11 之后, ARM[^arm] 将产品线更名为 Cortex 系列:
@@ -20,7 +20,7 @@ archived: false
     - Cortex-M (Microcontroller, 微控制器): 面向低成本, 低功耗的嵌入式控制, 如 Cortex-M0, M3, M4.
 - 基于 ARM 内核的典型芯片: S3C2440A (ARM920T), 以及手机, 平板中使用的高集成度应用处理器 SoC[^soc].
 
-## 典型 ARM SoC 系统结构
+## 典型 ARM SoC 系统结构 **重点**
 
 典型 ARM SoC 以 ARM 内核为中心, 通过片上总线连接存储器和外设 IP[^ip]:
 
@@ -34,14 +34,14 @@ archived: false
 8. 系统控制: 时钟和电源管理, 定时器, 看门狗, GPIO[^gpio], RTC[^rtc].
 9. 调试测试: JTAG[^jtag], 片上调试, 边界扫描.
 
-## 以 S3C2440A 为例
+## 以 S3C2440A 为例 **重点**
 
 - S3C2440A 是以 ARM920T 为内核的应用处理器 SoC, 用 AHB/Bus Matrix 连接 CPU, DMA, SDRAM 控制器和 LCD 控制器, 用 APB[^apb] 连接 UART, I2C, SPI, GPIO, 定时器等低速外设.
 - 片内集成 4KB SRAM[^sram] (Steppingstone), NAND 控制器, LCD 控制器和多个通信接口, 可构成便携式终端, 工业控制人机界面等系统.
 - 硬件系统: ARM920T 核心 + SDRAM/NAND Flash + LCD + 触摸屏 + 按键 + 电源/时钟/复位 + 调试接口.
 - 软件系统: Bootloader + 嵌入式 Linux 内核 + 根文件系统 + 驱动程序 + 图形界面和应用.
 
-## SoC 系统设计考虑
+## SoC 系统设计考虑 **重点**
 
 - 性能与带宽: 计算处理器, DMA 和 LCD 等主设备对总线带宽的需求, 选择合适的 AHB/AXI 位宽和仲裁策略.
 - 存储容量与接口: 根据应用选择 SDRAM 容量, NAND/NOR Flash 和启动方式.
@@ -50,7 +50,7 @@ archived: false
 - 可靠性: 看门狗, ECC[^ecc], 电源监测和异常处理.
 - 可扩展性: 采用标准总线和接口, 便于更换 IP 核和存储器.
 
-## 应用设计举例: 便携式多媒体终端
+## 应用设计举例: 便携式多媒体终端 **重点**
 
 - 硬件: Cortex-A 系列或 ARM920T 应用处理器, 256MB SDRAM, NAND Flash, LCD 触摸屏, 音频编解码器, USB, WiFi/蓝牙.
 - 软件: U-Boot 引导, 嵌入式 Linux 内核, 文件系统, LCD/触摸屏/音频/USB 驱动, Qt 或 Android 图形界面, 音视频应用程序.
