@@ -1,6 +1,6 @@
 ---
-created_at: 2026-03-20
-updated_at: 2026-09-18
+created_at: "2026-03-20"
+updated_at: "2026-12-27"
 tags:
     - 计算机基础
 archived: true
@@ -10,14 +10,13 @@ archived: true
 
 # AOE网和关键路径
 
-**AOE网**: 在一个表示工程的带权有向图中, 用顶点表示事件, 用有向边表示活动, 用边上的权值表示活动的持续时间, 这种有向图的边表示活动的网, 称为AOE网(Activity On Edge Network)
+**AOE网**: 在一个表示工程的带权有向图中, 用顶点表示事件, 用有向边表示活动, 用边上的权值表示活动的持续时间, 这种用边表示活动的网称为 AOE 网(Activity On Edge Network). AOE 网通常只有一个入度为 0 的源点(起点)和一个出度为 0 的汇点(终点), 且不应有回路.
 
-**etv(earliest time of vertex)**: 事件最早发生的时间(取最大值)
+**etv (earliest time of vertex)**: 事件最早发生的时间, 按拓扑序从前往后推, 对所有前驱事件取 $\text{etv} + w$ 的最大值, 其中 $w$ 为对应活动的持续时间.
 
-**ltv(lastest time of vertex)**: 事件最晚发生的时间(从后往前推)(取最小值)
+**ltv (latest time of vertex)**: 事件最晚发生的时间, 在不推迟整个工期的前提下按逆拓扑序从后往前推, 对所有后继事件取 $\text{ltv} - w$ 的最小值, 其中 $w$ 为对应活动的持续时间.
 
-**ltv和etv相等的节点构成的路径**叫作**关键路径**
-关键路径是从原点到汇点(终点) 路径最长的路径
+**关键活动**: 活动(弧 $u \to v$)的最早开始时间 $\text{etv}[u]$ 等于最迟开始时间 $\text{ltv}[v] - w(u, v)$ 的活动, 即满足 $\text{etv}[u] + w(u, v) = \text{ltv}[v]$ 的活动. 由关键活动构成的从源点到汇点的路径称为**关键路径**; 关键路径是源点到汇点路径长度最长的路径, 可能不唯一. 仅凭顶点满足 $\text{etv} = \text{ltv}$ 不能直接断定由这些顶点任意相连构成的路径都是关键路径.
 
 ```C
 #include <stdio.h>
@@ -129,6 +128,7 @@ void critical_path(Adj_List_Graph ALG){
     int ltv[MAXSIZE];
     int curr;
     int k;
+    int count = 0;
     for(int i = 0; i < ALG->vertex_num; i++){
         if(ALG->adj_list[i].in == 0){
             top++;
@@ -146,6 +146,7 @@ void critical_path(Adj_List_Graph ALG){
 
         top2++;
         stack2[top2] = curr;
+        count++;
 
         e = ALG->adj_list[curr].head;
 
@@ -164,14 +165,29 @@ void critical_path(Adj_List_Graph ALG){
         }
     }
 
+    if(count != ALG->vertex_num){
+        printf("图中存在回路, 无法求关键路径\n");
+        return;
+    }
+
     printf("etv: ");
     for(int i = 0; i < ALG->vertex_num; i++){
         printf("%d -> ", etv[i]);
     }
     printf("End\n");
 
+    int maxTime = 0;
     for(int i = 0; i < ALG->vertex_num; i++){
-        ltv[i] = etv[ALG->vertex_num - 1];
+        if(etv[i] > maxTime){
+            maxTime = etv[i];
+        }
+    }
+
+    for(int i = 0; i < ALG->vertex_num; i++){
+        ltv[i] = maxTime;
+        if(ALG->adj_list[i].head == NULL){
+            ltv[i] = etv[i];
+        }
     }
 
     while(top2 != -1){
@@ -194,9 +210,23 @@ void critical_path(Adj_List_Graph ALG){
     }
     printf("End\n");
 
+    printf("critical vertices: ");
     for(int i = 0; i < ALG->vertex_num; i++){
         if(etv[i] == ltv[i]){
-            printf("V%d -> ", i);
+            printf("V%d ", i);
+        }
+    }
+    printf("\n");
+
+    printf("critical activities:\n");
+    for(int i = 0; i < ALG->vertex_num; i++){
+        e = ALG->adj_list[i].head;
+        while(e != NULL){
+            k = e->edge_vex;
+            if(etv[i] + e->weight == ltv[k]){
+                printf("V%d -> V%d, weight %d\n", i, k, e->weight);
+            }
+            e = e->next;
         }
     }
 }

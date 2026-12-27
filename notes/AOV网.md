@@ -1,6 +1,6 @@
 ---
-created_at: 2026-03-20
-updated_at: 2026-09-18
+created_at: "2026-03-20"
+updated_at: "2026-12-27"
 tags:
     - 计算机基础
 archived: true
@@ -10,11 +10,11 @@ archived: true
 
 # AOV网
 
-在一个表示工程的有向图中, 用顶点表示活动, 用弧表示活动之间的优先级, 这样的有向图为顶点表示活动的网, 我们称为AOV网(Activity On Vertex Network)
+在一个表示工程的有向图中, 用顶点表示活动, 用弧表示活动之间的优先级关系, 这样的有向图称为顶点表示活动的网, 即 AOV 网(Activity On Vertex Network). AOV 网中不允许出现回路, 否则表示活动之间的优先关系出现循环, 工程无法进行.
 
-**拓扑排序是解决怎么遍历一张有向图的问题**
+**拓扑排序**: 将有向无环图的所有顶点排成一个线性序列, 使得对每条弧 $(u, v)$, 顶点 $u$ 在序列中都排在顶点 $v$ 之前.
 
-思路: 持续寻找入度为0的顶点, 然后入栈, 出栈
+思路: 持续寻找入度为 0 的顶点, 将其入栈; 然后反复出栈并输出一个顶点, 把它的所有后继顶点的入度减 1, 减到 0 的后继再入栈. 若最终输出的顶点数少于图中顶点总数, 则图中存在回路.
 
 ```C
 #include <stdio.h>
@@ -57,7 +57,7 @@ int top = -1;
 int stack[MAXSIZE];
 
 void push(int e){
-    if(top > MAXSIZE){
+    if(top >= MAXSIZE - 1){
         printf("满了\n");
         return;
     }
@@ -77,10 +77,10 @@ int pop(){
 
 int is_empty(){
     if(top == -1){
-        return 0;
+        return 1;
     }
     else{
-        return 1;
+        return 0;
     }
 }
 
@@ -150,6 +150,7 @@ void topological_sort(Adj_List_Graph ALG){
     EdgeNode* e;
     int curr;
     int k;
+    int count = 0;
 
     for(int i = 0; i < ALG->vertex_num; i++){
         if(ALG->adj_list[i].in == 0){
@@ -157,9 +158,10 @@ void topological_sort(Adj_List_Graph ALG){
         }
     }
 
-    while(is_empty() != 0){
+    while(!is_empty()){
         curr = pop();
-        printf("V%d -> ", ALG->adj_list[curr].data);
+        printf("V%d ", ALG->adj_list[curr].data);
+        count++;
         e = ALG->adj_list[curr].head;
 
         while(e != NULL){
@@ -170,6 +172,11 @@ void topological_sort(Adj_List_Graph ALG){
             }
             e = e->next;
         }
+    }
+    printf("\n");
+
+    if(count != ALG->vertex_num){
+        printf("图中存在回路, 不存在拓扑序列\n");
     }
 }
 
