@@ -1,10 +1,11 @@
 ---
-created_at: 2026-09-17
+created_at: "2026-09-17"
 updated_at: "2026-12-27"
 tags:
     - 数电
     - 电子电路基础
     - 微嵌
+archived: false
 ---
 
 [数电](./数电.md) / 1. 数制和码制 / 1.5 常用编码 / 1.5.1 BCD码

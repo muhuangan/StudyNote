@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -13,7 +13,7 @@ archived: false
 
 ## SoC 的定义与发展 **重点**
 
-- SoC[^soc] (System on Chip, 系统级芯片) 又称 SLI[^sli] (System Level Integrated Circuit, 系统级集成电路), 是将一个完整电子系统集成到单一芯片上的技术.
+- SoC[^soc] (System on Chip, 系统级芯片) 又称 SLI[^sli] (System Level Integration, 系统级集成), 是将一个完整电子系统集成到单一芯片上的技术.
 - 20 世纪 90 年代初出现 SoC 概念, 是 ASIC[^asic] 和 ASSP[^assp] 的发展延伸; 深亚微米集成电路技术使在单芯片上集成处理器核, 存储器, 专用功能模块和 I/O[^io] 接口成为可能.
 - SoC 通常集成:
     - 嵌入式处理器核 (MPU, MCU, DSP 或专用处理器).
@@ -47,7 +47,7 @@ archived: false
 
 - MCU: 芯片内集成 CPU[^cpu], 小容量存储器和少量外设, 面向控制, 资源有限, 软件简单.
 - SoC: 集成多个处理器核和丰富 IP, 可运行复杂操作系统, 面向应用处理器和复杂嵌入式系统.
-- ASIC: 为特定应用定制的集成电路, 全定制设计性能高, 成本高; SoC 常基于 IP 复用和可编程处理器, 更灵活.
+- ASIC: 为特定应用定制的集成电路, 设计周期长, 前期开发成本高, 适合大批量生产; SoC 常基于 IP 复用和可编程处理器, 灵活性更高.
 - SoC 的优点: 集成度高, 系统体积小, 功耗低, 性能高, 可靠性高, 成本低; 挑战: 设计复杂度高, 验证工作量大, 测试困难, IP 质量和兼容性问题, 软硬件协同设计.
 
 ## 例题
@@ -79,7 +79,7 @@ archived: false
 
 [^soc]: System on Chip, 系统级芯片
 
-[^sli]: System Level Integrated Circuit, 系统级集成电路
+[^sli]: System Level Integration, 系统级集成
 
 [^asic]: Application-Specific Integrated Circuit, 专用集成电路
 

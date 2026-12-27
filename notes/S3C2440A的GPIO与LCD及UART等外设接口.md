@@ -15,9 +15,9 @@ archived: false
 
 - S3C2440A 提供 130 个多功能 GPIO[^gpio] 引脚, 大多数引脚可复用为普通输入/输出, 外部中断或专用接口信号.
 - 主要寄存器:
-    - 端口配置寄存器 (如 GPACON, GPGCON 等): 选择引脚功能 (输入, 输出, 复用).
-    - 端口数据寄存器 (如 GPADAT, GPGDAT 等): 读写引脚电平.
-    - 端口上拉寄存器 (如 GPGUP 等): 控制内部上拉电阻.
+    - 端口配置寄存器 (如 GPBCON, GPGCON 等): 选择引脚功能 (输入, 输出, 复用). 端口 A 较特殊, GPACON 主要配置输出或地址线功能, 无输入模式.
+    - 端口数据寄存器 (如 GPBDAT, GPGDAT 等): 读写引脚电平.
+    - 端口上拉寄存器 (如 GPBUP, GPGUP 等): 控制内部上拉电阻, 对应位为 0 时使能上拉, 为 1 时禁止上拉.
 - LED 显示: 每个 LED 通过限流电阻接 GPIO; 若 LED 低电平点亮, 则配置 GPIO 为输出, 写 0 点亮, 写 1 熄灭. 端口 G 的 G4~G7 可用于控制 4 个 LED.
 - 按键输入: 配置 GPIO 为输入, 读取电平判断按键; 需要软件消抖 (延时再采样) 或硬件消抖 (RC 滤波/施密特触发器).
 - 矩阵键盘: 行线输出, 列线输入, 逐行扫描或行反转法识别按键, 可节省 I/O[^io] 引脚.
@@ -69,7 +69,7 @@ $$\text{UBRDIV0} = \left\lfloor \frac{PCLK}{\text{bps} \times 16} \right\rfloor 
 
 **例 1**: 若 LED 接在 GPG4~GPG7 且低电平点亮, 写出点亮 GPG4 的步骤.
 
-答: 在 GPGCON 中把 GPG4 配置为输出; 设置 GPGUP 相应位 (如需要); 在 GPGDAT 中把 GPG4 对应的位清 0, 即可点亮; 写 1 则熄灭.
+答: 在 GPGCON 中把 GPG4 配置为输出; 在 GPGUP 中把 GPG4 对应位置 1 关闭内部上拉 (该位为 0 时使能上拉); 在 GPGDAT 中把 GPG4 对应的位清 0, 即可点亮; 写 1 则熄灭.
 
 **例 2**: PCLK=50MHz, 要求 UART 波特率 115200, 求 UBRDIV0 和实际波特率.
 
@@ -116,6 +116,6 @@ $$\text{UBRDIV0} = \left\lfloor \frac{PCLK}{\text{bps} \times 16} \right\rfloor 
 
 [^spi]: Serial Peripheral Interface, 串行外设接口
 
-[^pc]: Program Counter, 程序计数器
+[^pc]: Personal Computer, 个人计算机
 
 [^pwm]: Pulse Width Modulation, 脉冲宽度调制

@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -13,7 +13,7 @@ archived: false
 
 ## ARM 处理器系列 **重点**
 
-- 经典系列: ARM7 (ARM7TDMI, ARM720T 等, 3 级流水线), ARM9 (ARM920T, ARM940T 等, 5 级流水线, 部分带 MMU[^mmu] 和 cache), ARM11.
+- 经典系列: ARM7 (ARM7TDMI, ARM720T 等, 3 级流水线), ARM9 (ARM920T, ARM940T 等, 5 级流水线; ARM920T 带 MMU[^mmu], ARM940T 带 MPU, 均带指令和数据 cache), ARM11.
 - ARM11 之后, ARM[^arm] 将产品线更名为 Cortex 系列:
     - Cortex-A (Application, 应用处理器): 面向需要虚拟内存管理, 运行复杂操作系统 (Linux, Android) 的应用, 如 Cortex-A7, A8, A9, A15.
     - Cortex-R (Real-time, 实时处理器): 面向对可靠性, 实时响应要求高的控制场景, 如汽车制动, 存储控制.
@@ -36,7 +36,7 @@ archived: false
 
 ## 以 S3C2440A 为例 **重点**
 
-- S3C2440A 是以 ARM920T 为内核的应用处理器 SoC, 用 AHB/Bus Matrix 连接 CPU, DMA, SDRAM 控制器和 LCD 控制器, 用 APB[^apb] 连接 UART, I2C, SPI, GPIO, 定时器等低速外设.
+- S3C2440A 是以 ARM920T 为内核的应用处理器 SoC, 用 AHB 总线连接 CPU, DMA, 存储器控制器, LCD 控制器, USB 主机和中断控制器等, 用 APB[^apb] 连接 UART, I2C, SPI, GPIO, 定时器等低速外设.
 - 片内集成 4KB SRAM[^sram] (Steppingstone), NAND 控制器, LCD 控制器和多个通信接口, 可构成便携式终端, 工业控制人机界面等系统.
 - 硬件系统: ARM920T 核心 + SDRAM/NAND Flash + LCD + 触摸屏 + 按键 + 电源/时钟/复位 + 调试接口.
 - 软件系统: Bootloader + 嵌入式 Linux 内核 + 根文件系统 + 驱动程序 + 图形界面和应用.

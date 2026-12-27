@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -28,7 +28,7 @@ archived: false
 1. 立即数偏移:
     - `LDR R0, [R1]`: 地址为 R1.
     - `LDR R0, [R1, #4]`: 地址为 R1 + 4.
-    - `LDR R0, [R1, #-4]`: 地址为 R1 - 4 (使用前向或后向寻址时注意立即数范围).
+    - `LDR R0, [R1, #-4]`: 地址为 R1 - 4 (12 位偏移按无符号数编码, 由 U 位选择加或减, 偏移范围为 -4095 到 +4095).
 2. 寄存器偏移:
     - `LDR R0, [R1, R2]`: 地址为 R1 + R2.
     - `LDR R0, [R1, R2, LSL #2]`: 地址为 R1 + (R2 << 2), 常用于访问整型数组元素.
@@ -39,22 +39,24 @@ archived: false
     - `LDR R0, [R1], #4`: 先以 R1 为地址访问, 然后 R1 = R1 + 4.
     - 后索引在数组遍历和栈操作中很常见.
 5. PC[^pc] 相对寻址:
-    - `LDR R0, label`: 以 PC 为基址访问文字池中的常量或数据.
-    - 在 ARM[^arm] 状态下, PC 值为当前指令地址 + 8.
+    - `LDR R0, label`: 以 PC 为基址, 从标号 label 处读取一个字 (PC 相对寻址).
+    - `LDR R0, =0x12345678`: 伪指令, 汇编器把常量放入文字池, 生成 PC 相对的 `LDR R0, [PC, #offset]`.
+    - 在 ARM[^arm] 状态下, PC 值为当前指令地址 + 8 (Thumb 状态为当前指令地址 + 4).
 
 ## 多寄存器加载/存储与堆栈寻址 **重点**
 
 - `LDM` (Load Multiple) 和 `STM` (Store Multiple) 一次传送多个寄存器, 常用于子程序现场保护和恢复.
-- 地址变化模式 (后缀):
-    - IA (Increment After, 先访问后增加): 每次传送后地址加 4.
-    - IB (Increment Before, 先增加后访问): 每次传送前地址加 4.
-    - DA (Decrement After, 先访问后递减): 每次传送后地址减 4.
-    - DB (Decrement Before, 先减少后访问): 每次传送前地址减 4.
+- 地址变化模式 (后缀), 设参与传送的寄存器个数为 n, 各种模式均按地址递增顺序传送, 编号最低的寄存器放在最低地址:
+    - IA (Increment After, 先访问后增加): 起始地址为 Rn, 带 `!` 写回后 Rn = Rn + 4n.
+    - IB (Increment Before, 先增加后访问): 起始地址为 Rn + 4, 带 `!` 写回后 Rn = Rn + 4n.
+    - DA (Decrement After, 先访问后递减): 起始地址为 Rn - 4n + 4, 带 `!` 写回后 Rn = Rn - 4n.
+    - DB (Decrement Before, 先减少后访问): 起始地址为 Rn - 4n, 带 `!` 写回后 Rn = Rn - 4n.
 - 堆栈类型:
     - FD (Full Descending, 满递减): 栈顶指向最后一个有效数据, 栈向低地址增长.
     - FA (Full Ascending, 满递增): 栈顶指向最后一个有效数据, 栈向高地址增长.
     - ED (Empty Descending, 空递减): 栈顶指向下一个空位, 栈向低地址增长.
     - EA (Empty Ascending, 空递增): 栈顶指向下一个空位, 栈向高地址增长.
+- 堆栈指令与地址模式的对应: STMFD = STMDB, LDMFD = LDMIA; STMFA = STMIB, LDMFA = LDMDA; STMED = STMDA, LDMED = LDMIB; STMEA = STMIA, LDMEA = LDMDB.
 - 典型的满递减栈操作:
 
 ```text
@@ -72,7 +74,7 @@ LDMFD SP!, {R0-R3, PC}; 出栈并恢复现场, 直接返回
 
 **例 2**: 若 R2 = 3, 执行 `LDR R0, [R1, R2, LSL #2]`, R1 = 0x2000, 求访问的地址.
 
-答: 地址 $= 0x2000 + (3 << 2) = 0x2000 + 12 = 0x200C$; 若数组元素为 32 位整型, 这等价于访问数组第 3 个元素 (从 0 开始).
+答: 地址 $= 0x2000 + (3 << 2) = 0x2000 + 12 = 0x200C$; 若数组元素为 32 位整型, 这等价于访问下标为 3 的元素 (即第 4 个元素, 下标从 0 开始).
 
 **例 3**: `STMFD SP!, {R0-R3, LR}` 执行后 SP[^sp] 如何变化? 若原来 SP=0x1000, 各寄存器存放顺序如何?
 

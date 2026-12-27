@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -49,16 +49,16 @@ U-Boot 通常分为两个阶段:
 - 初始化串口, Flash, 网卡等外设.
 - 初始化环境变量, 读取启动参数和启动命令.
 - 从 Flash, 网络或 SD 卡加载内核镜像和根文件系统到 SDRAM.
-- 设置内核启动参数 (如 `bootargs`, `bootcmd`), 跳转到内核入口.
+- 设置内核启动参数 (如 `bootargs`), 通过 `bootcmd` 等环境变量控制启动流程, 并跳转到内核入口.
 
 ## 嵌入式 Linux 系统 **重点**
 
 - 嵌入式 Linux 由 Bootloader, Linux 内核, 根文件系统和用户应用程序组成.
 - 内核镜像格式:
-    - `vmlinux`: 编译生成的 ELF[^elf] 格式内核, 含调试信息, 体积大.
-    - `Image`: 原始二进制内核镜像.
+    - `vmlinux`: 编译生成的 ELF[^elf] 格式内核, 含符号信息, 体积大, 通常不直接用于启动.
+    - `Image`: 未压缩的原始二进制内核镜像.
     - `zImage`: 压缩的内核镜像, 自解压后运行.
-    - `uImage`: 在 zImage 前加 U-Boot 头信息, 供 U-Boot 加载.
+    - `uImage`: 在 zImage 前加 U-Boot 镜像头 (传统 uImage 头为 64 字节), 供 U-Boot 的 `bootm` 命令加载.
     - `dtb`: 设备树二进制文件, 描述硬件资源.
 - 根文件系统目录:
     - `/bin`, `/sbin`: 基本命令和管理程序.
@@ -68,7 +68,7 @@ U-Boot 通常分为两个阶段:
     - `/lib`: 动态库和内核模块.
     - `/usr`, `/var`, `/tmp`: 用户程序, 可变数据和临时文件.
 - 常用 BusyBox 提供精简版的 shell 和常用命令; 启动后由 `/sbin/init` 初始化系统并启动应用.
-- 典型启动流程: Bootloader 加载内核 -> 内核解压并初始化 -> 挂载 rootfs -> 执行 init -> 加载驱动和启动应用.
+- 典型启动流程: Bootloader 加载内核 -> 内核解压并初始化 -> 挂载 rootfs -> 执行 init -> 加载内核模块和启动应用.
 
 ## 例题
 
@@ -82,7 +82,7 @@ U-Boot 通常分为两个阶段:
 
 **例 3**: 比较 `vmlinux`, `zImage`, `uImage` 三种内核镜像.
 
-答: `vmlinux` 是 ELF 格式原始内核, 含符号和调试信息, 不能直接启动; `zImage` 是压缩的自解压内核镜像, 体积小; `uImage` 是在 zImage 前加 U-Boot 头的镜像, 可由 U-Boot 直接识别和加载.
+答: `vmlinux` 是 ELF 格式的未压缩内核, 含符号信息, 通常需转换为 `Image` 或压缩为 `zImage` 后启动; `zImage` 是压缩的自解压内核镜像, 体积小; `uImage` 是在 zImage 前加 U-Boot 镜像头的镜像, 可由 U-Boot 的 `bootm` 命令识别和加载.
 
 ## 常见考点
 

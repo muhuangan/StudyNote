@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -20,14 +20,14 @@ archived: false
 
 ## ATPCS 的寄存器使用规则 **重点**
 
-| 寄存器 | 用途                                            | 调用约定                             |
-| ------ | ----------------------------------------------- | ------------------------------------ |
-| R0~R3  | 第一至第四个参数; 返回值 (R0)                   | 调用者保存                           |
-| R4~R11 | 局部变量寄存器                                  | 被调用者保存, 使用前保存, 返回前恢复 |
-| R12    | IP[^ip] (Intra-Procedure call scratch register) | 临时寄存器, 调用者不需要保存         |
-| R13    | SP[^sp] (Stack Pointer)                         | 堆栈指针, 必须有效                   |
-| R14    | LR[^lr] (Link Register)                         | 保存返回地址                         |
-| R15    | PC[^pc] (Program Counter)                       | 程序计数器                           |
+| 寄存器 | 用途                                            | 调用约定                                                                          |
+| ------ | ----------------------------------------------- | --------------------------------------------------------------------------------- |
+| R0~R3  | 第一至第四个参数; 返回值 (R0)                   | 调用者保存                                                                        |
+| R4~R11 | 局部变量寄存器                                  | 被调用者保存, 使用前保存, 返回前恢复                                              |
+| R12    | IP[^ip] (Intra-Procedure-call scratch register) | 临时寄存器, 调用前后不保证保持不变, 被调用者可自由使用, 也用于链接器插入的 veneer |
+| R13    | SP[^sp] (Stack Pointer)                         | 堆栈指针, 必须有效                                                                |
+| R14    | LR[^lr] (Link Register)                         | 保存返回地址                                                                      |
+| R15    | PC[^pc] (Program Counter)                       | 程序计数器                                                                        |
 
 - 前 4 个参数依次放入 R0~R3; 多于 4 个的参数通过堆栈传递.
 - 32 位整数或指针返回值放在 R0; 64 位返回值使用 R0 和 R1.
@@ -37,7 +37,7 @@ archived: false
 ## 堆栈规则 **重点**
 
 - ATPCS 规定数据栈为 FD (Full Descending, 满递减) 类型: 栈顶指向最后一个有效数据, 栈向低地址方向增长.
-- 栈指针 SP 必须保持 4 字节对齐; 在公共接口处通常要求 8 字节对齐, 以便 64 位数据和多寄存器保存.
+- 栈指针 SP 必须保持 4 字节对齐; 若遵循 AAPCS, 在公共接口处还要求 8 字节对齐, 以支持 64 位数据访问和多寄存器保存.
 - 函数调用时若需要保存 LR 或被调用者保存寄存器, 通常使用:
 
 ```text
@@ -60,8 +60,8 @@ LDMFD SP!, {R4-R6, PC}; 恢复寄存器并返回
 汇编文件导出函数名, 遵守 ATPCS, 例如:
 
 ```text
-        EXPORT add4
         AREA add4_code, CODE, READONLY
+        EXPORT add4
 add4
         ADD R0, R0, R1
         ADD R0, R0, R2
@@ -87,7 +87,7 @@ int main(void) {
 在汇编文件中用 `IMPORT` 声明 C 函数, 然后按 ATPCS 把参数放入 R0~R3 并 `BL` 调用:
 
 ```text
-        IMPORT c_func...
+        IMPORT c_func
         MOV R0, #1
         MOV R1, #2
         MOV R2, #3
@@ -126,8 +126,8 @@ __asm int add(int a, int b) {
 **例 1**: 用 ARM 汇编实现 C 函数 `int max(int a, int b)`, 并说明参数和返回值使用的寄存器.
 
 ```text
-        EXPORT max
         AREA max_code, CODE, READONLY
+        EXPORT max
 max
         CMP R0, R1
         MOVLT R0, R1
@@ -162,7 +162,7 @@ max
 
 [^elf]: Executable and Linkable Format, 可执行与可链接格式
 
-[^ip]: Intellectual Property, 知识产权
+[^ip]: Intra-Procedure-call scratch register, 过程调用内部临时寄存器
 
 [^sp]: Stack Pointer, 堆栈指针
 

@@ -15,7 +15,7 @@ archived: false
 
 - S3C2440A 具有外部存储控制器, 支持 SDRAM[^sdram], NOR Flash, NAND Flash, SRAM[^sram] 等存储器.
 - 地址空间划分为 8 个存储体 (Bank0~Bank7), 每个 Bank 有片选信号 nGCS0~nGCS7.
-- Bank0 一般用于连接启动存储器 (NOR Flash 或 NAND Flash 的 Steppingstone), 以保证复位后可以从固定地址取指.
+- Bank0 用于连接启动存储器: NOR 启动时连接 NOR Flash; NAND 启动时由片内 Steppingstone 映射到 Bank0, 以保证复位后可以从固定地址取指.
 - SDRAM 需要刷新和模式寄存器配置; 通过 SDRAM 控制器设置列地址位数, 行地址位数, CAS[^cas] 延迟, 刷新周期等.
 
 ## NOR Flash 与 NAND Flash 启动
@@ -44,7 +44,7 @@ archived: false
 ## 存储器地址映射与启动流程
 
 - 启动时 Bank0 映射到启动设备: NOR Flash 直接映射到 0x00000000; NAND Flash 模式则由 Steppingstone 映射到 0x00000000.
-- 系统运行时 SDRAM 映射到较高地址的 Bank (如 S3C2440A 的 Bank6/7 常用于 SDRAM), 需要根据存储器控制寄存器配置确定起始地址.
+- 系统运行时 SDRAM 映射到较高地址的 Bank (S3C2440A 的 Bank6 起始于 0x30000000, Bank7 起始于 0x38000000), 实际使用的 SDRAM 容量由存储器控制器配置决定.
 - 典型启动流程:
     1. 上电复位, PC[^pc]=0x00000000.
     2. 执行 Steppingstone (NAND) 或 NOR Flash 中的第一阶段启动代码.

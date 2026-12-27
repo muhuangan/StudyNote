@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -32,7 +32,7 @@ op{cond}{S} Rd, Rn, Operand2
 | RSB       | 反向减法: Rd = Operand2 - Rn               |
 | ADC[^adc] | 带进位加法: Rd = Rn + Operand2 + C         |
 | SBC       | 带借位减法: Rd = Rn - Operand2 - (1-C)     |
-| RSC       | 带借位反向减法                             |
+| RSC       | 带借位反向减法: Rd = Operand2 - Rn - (1-C) |
 | AND       | 逻辑与                                     |
 | ORR       | 逻辑或                                     |
 | EOR       | 逻辑异或                                   |
@@ -42,7 +42,7 @@ op{cond}{S} Rd, Rn, Operand2
 | TST       | 测试: 计算 Rn AND Operand2, 只更新标志     |
 | TEQ       | 测试相等: 计算 Rn XOR Operand2, 只更新标志 |
 
-- 不带 S 的指令不更新 CPSR[^cpsr] 条件标志; 带 S 的指令更新 N, Z, C, V 标志 (MOV 无 Rn).
+- 不带 S 的数据处理指令不更新 CPSR[^cpsr] 条件标志; 带 S 时, 算术运算更新 N, Z, C, V, 逻辑运算更新 N, Z 并按移位器进位更新 C (无移位时 C 不变), V 不变 (MOV/MVN 无 Rn).
 - `CMP`, `CMN`, `TST`, `TEQ` 总是更新标志, 不需要写 S.
 - `MOV R0, R1` 把 R1 复制到 R0; `MVN R0, R1` 将 R1 按位取反后送 R0.
 
@@ -60,14 +60,14 @@ SUBGT R5, R0, R1; 若 R0 > R1 (有符号), R5 = 7
 
 ## 乘法指令 **重点**
 
-- `MUL Rd, Rm, Rs`: 32 位乘法, 结果低 32 位存入 Rd; 运算数不能是 PC[^pc], Rd 不能与 Rm 相同.
-- `MLA Rd, Rm, Rs, Rn`: 乘累加, Rd = Rm \* Rs + Rn.
+- `MUL Rd, Rm, Rs`: 32 位乘法, 结果低 32 位存入 Rd; 操作数不能是 PC[^pc], 且 Rd 不能与 Rm 相同.
+- `MLA Rd, Rm, Rs, Rn`: 乘累加, Rd = Rm \* Rs + Rn; Rd 不能与 Rm 或 Rn 相同.
 - 长乘法:
     - `UMULL RdLo, RdHi, Rm, Rs`: 无符号 32×32 得 64 位.
     - `UMLAL`: 无符号长乘累加.
     - `SMULL`: 有符号长乘法.
     - `SMLAL`: 有符号长乘累加.
-- 乘法指令影响 N, Z 标志 (不更新 C, V, 具体以所用内核手册为准).
+- 乘法指令在置 S 位时更新 N, Z 标志; C, V 不受影响 (不同内核版本可能略有差异, 具体以所用内核手册为准).
 
 ## 转移指令 **重点**
 
@@ -85,9 +85,11 @@ $$\text{target} = (PC) + 8 + \operatorname{sign\_ext}(\text{offset24}) \times 4$
 例: 子程序调用:
 
 ```text
-    BL  delay; 调用 delay, LR = 返回地址...
-delay...
-    BX  LR; 返回, 并可切换状态
+    BL  delay      ; 调用 delay, LR 保存返回地址
+    ...
+delay
+    ...
+    BX  LR         ; 返回, 并可根据 LR 最低位切换状态
 ```
 
 ## 程序状态寄存器访问指令 **重点**
@@ -96,7 +98,7 @@ delay...
 - `MRS Rd, SPSR`: 把 SPSR[^spsr] 读入 Rd.
 - `MSR CPSR_fields, Rm/#imm`: 把 Rm 或立即数写入 CPSR 指定字段.
 - `MSR SPSR_fields, Rm/#imm`: 写 SPSR.
-- 字段后缀: `_c` 控制位 (低 8 位), `_x` 扩展位, `_s` 状态标志位 (高 4 位), `_f` 标志位 (条件标志); 特权模式才能写控制位.
+- 字段后缀: `_c` 控制字段 (bits[7:0]), `_x` 扩展字段 (bits[15:8]), `_s` 状态字段 (bits[23:16]), `_f` 标志字段 (bits[31:24], 含 N, Z, C, V); 只有特权模式才能修改控制字段.
 
 例: 禁止 IRQ[^irq] 中断:
 
@@ -124,9 +126,9 @@ MOVLE R2, R1, LSL #1
 
 答: 目标地址 $= 0x1000 + 8 + 0x10 \times 4 = 0x1048$.
 
-**例 3**: `BX LR` 和 `B LR` 都能返回, 有何区别?
+**例 3**: `BX LR` 和 `MOV PC, LR` 都能返回, 有何区别?
 
-答: `BX LR` 会检查 LR 的最低位: 0 进入 ARM 状态, 1 进入 Thumb 状态, 并根据该位清除地址最低位; `B LR` 只是普通分支, 不切换状态, 也不清除最低位, 用于同一状态的返回.
+答: `BX LR` 根据 LR 最低位切换状态: 0 表示 ARM 状态, 1 表示 Thumb 状态, 并把最低位清 0 后装入 PC; `MOV PC, LR` 直接写 PC, 不切换 ARM/Thumb 状态, 只适用于同一状态内的返回, 跨状态返回必须使用 `BX LR`.
 
 ## 常见考点
 
@@ -144,7 +146,7 @@ MOVLE R2, R1, LSL #1
 
 [^arm]: Advanced RISC Machine, 高级精简指令集机器
 
-[^adc]: Analog-to-Digital Converter, 模数转换器
+[^adc]: Add with Carry, 带进位加法
 
 [^cpsr]: Current Program Status Register, 当前程序状态寄存器
 
