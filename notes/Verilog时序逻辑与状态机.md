@@ -1,6 +1,6 @@
 ---
-created_at: 2026-09-17
-updated_at: 2026-09-18
+created_at: "2026-09-17"
+updated_at: "2026-12-27"
 tags:
     - 数电
     - 电子电路基础
@@ -218,6 +218,7 @@ module fsm_example(
 localparam S0 = 2'b00;
 localparam S1 = 2'b01;
 localparam S2 = 2'b10;
+localparam S3 = 2'b11;
 
 reg [1:0] state, next_state;
 
@@ -234,7 +235,8 @@ always @(*) begin
     case (state)
         S0: next_state = x ? S1 : S0;
         S1: next_state = x ? S2 : S0;
-        S2: next_state = x ? S2 : S0;
+        S2: next_state = x ? S3 : S0;
+        S3: next_state = x ? S3 : S0;
         default: next_state = S0;
     endcase
 end
@@ -243,7 +245,7 @@ end
 // Moore 型:输出只取决于状态
 always @(*) begin
     case (state)
-        S2: y = 1'b1;
+        S3: y = 1'b1;
         default: y = 1'b0;
     endcase
 end
@@ -251,14 +253,14 @@ end
 endmodule
 ```
 
-上面这个例子正是第 6 章"111 序列检测器"的 Moore 型实现.
+上面这个例子(4 个状态, 在 $S_3$ 时输出 1)正是第 6 章"111 序列检测器"的 Moore 型实现.
 
-**Mealy 型版本**(输出与输入有关):
+**Mealy 型版本**(输出与输入有关, 与上述 4 状态定义共用):
 
 ```verilog
 always @(*) begin
     case (state)
-        S2: y = x;          // 在 S2 且输入为 1 时输出 1
+        S2, S3: y = x;      // 已收到至少两个连续 1 且当前输入为 1 时输出 1
         default: y = 1'b0;
     endcase
 end
@@ -278,7 +280,7 @@ end
 | ---------- | --------------------- | -------------------------------- | -------------- |
 | 一段式     | 全部在一个块          | 代码短                           | 难维护, 易出错 |
 | 两段式     | 状态寄存器 + 组合逻辑 | 较常用                           | 输出可能带毛刺 |
-| **三段式** | 寄存器 + 次态 + 输出  | **结构清晰, 输出无毛刺, 易维护** | 代码略长       |
+| **三段式** | 寄存器 + 次态 + 输出  | **结构清晰, 输出较稳定, 易维护** | 代码略长       |
 
 ## 六, 状态编码
 

@@ -1,6 +1,6 @@
 ---
-created_at: 2026-09-17
-updated_at: 2026-09-18
+created_at: "2026-09-17"
+updated_at: "2026-12-27"
 tags:
     - 数电
     - 电子电路基础
@@ -67,7 +67,7 @@ end
 endmodule
 ```
 
-## 二, 四个关键要素
+## 二, 五个关键要素
 
 | 要素     | 作用               | 常用语法                          |
 | -------- | ------------------ | --------------------------------- |
@@ -117,7 +117,7 @@ always #5 clk = ~clk;
 // 方式二:带占空比调整
 always begin
     #3 clk = 1'b1;
-    #7 clk = 1'b0;    // 占空比 30%
+    #7 clk = 1'b0;    // 高电平 7 ns, 低电平 3 ns, 占空比 70%
 end
 
 // 方式三:在 initial 中初始化后自翻转
@@ -164,13 +164,13 @@ initial begin
 end
 ```
 
-**优势**: ` @(posedge clk)` 让激励在时钟沿附近变化, 模拟真实时序, 便于观察建立/保持关系.
+**优势**: 在时钟沿处用非阻塞赋值更新激励, 可避免与 DUT 采样在同一事件区域竞争; 若要观察建立/保持关系, 应在时钟沿前留出稳定时间(例如改在 `negedge clk` 驱动).
 
 ### 3. 随机激励(适合大范围验证)
 
 ```verilog
 always @(posedge clk) begin
-    din <= $random % 16;
+    din <= $unsigned($random) % 16;
 end
 ```
 
@@ -180,6 +180,7 @@ end
 
 ```verilog
 integer error_count;
+reg [6:0] expected;
 
 initial error_count = 0;
 
@@ -267,7 +268,7 @@ gtkwave wave.vcd
 ## 易错点
 
 - 忘记在 `initial` 中给 `clk` 赋初值, 导致时钟一直是 `x`.
-- testbench 中把 `wire` 型的激励信号声明成了 `reg`, 或反之(激励用 `reg`, DUT 输出用 `wire`).
+- testbench 中把激励信号声明成 `wire`(无法在 `initial`/`always` 中赋值), 或把 DUT 输出声明成 `reg`; 正确做法是激励用 `reg`, DUT 输出用 `wire`.
 - 认为"仿真通过 = 电路能工作": 功能仿真**不含延迟**, 时序问题(建立/保持违规) 只有在后仿真或静态时序分析中才会暴露.
 
 ## 相关笔记
