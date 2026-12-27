@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 2. CAN通信 / 2.1 CAN通信 / 2.1.2 链路传输层
+[Robo Master电控](./robomaster.md) / 2. CAN通信 / 2.1 CAN通信 / 2.1.2 CAN 通信的链路传输层
 
-# 链路传输层
+# CAN 通信的链路传输层
 
 ## CAN ID
 

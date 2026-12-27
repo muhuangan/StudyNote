@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 2. CAN通信 / 2.1 CAN通信 / 2.1.1 物理信号层
+[Robo Master电控](./robomaster.md) / 2. CAN通信 / 2.1 CAN通信 / 2.1.1 CAN 通信的物理信号层
 
-# 物理信号层
+# CAN 通信的物理信号层
 
 ## 接线方式
 

@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[STM32](./STM32.md) / 2. GPIO / 2.6 四种输入模式
+[STM32](./STM32.md) / 2. GPIO / 2.6 GPIO 的四种输入模式
 
-# 四种输入模式
+# GPIO 的四种输入模式
 
 输入上拉, 输入下拉, 输入浮空, 模拟模式  
 ![4种输入模式](../resources/4种输入模式.png)

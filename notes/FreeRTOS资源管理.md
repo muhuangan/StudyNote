@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.6 资源管理
+[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.6 FreeRTOS 资源管理
 
-# 资源管理
+# FreeRTOS 资源管理
 
 1. 问题: 多个任务或中断共享变量与外设时, 读改写过程可能被抢占或打断, 造成数据不一致; 管理手段就是让临界代码段不被打断
 2. 保护手段概览
@@ -17,7 +17,7 @@ archived: false
     2. 挂起调度器: vTaskSuspendAll 阻止任务切换但仍响应中断, 只能保护任务间共享的数据
     3. 信号量: 以 take 与 give 计数, 用于事件同步
     4. 互斥锁: 保护可能耗时的资源访问
-3. 信号量: 基于队列实现, 见 [队列管理](./FreeRTOS队列管理.md)
+3. 信号量: 基于队列实现, 见 [FreeRTOS 队列管理](./FreeRTOS队列管理.md)
     1. 二值: 计数只有 0 与 1, 中断里 xSemaphoreGiveFromISR 通知, 任务里 xSemaphoreTake 阻塞等待, 常用作中断到任务的同步
     2. 计数: 上限为 N 的资源池, take 减 1, give 加 1, 限制同时使用某资源的任务数量
 4. 互斥锁
@@ -28,6 +28,6 @@ archived: false
 5. 选择原则
     1. 保护几条语句: 临界区
     2. 只在任务间共享且访问极快: 挂起调度器
-    3. 中断通知任务: 二值信号量, 或 [任务管理](./FreeRTOS任务管理.md) 中的任务通知
+    3. 中断通知任务: 二值信号量, 或 [FreeRTOS 任务管理](./FreeRTOS任务管理.md) 中的任务通知
     4. 资源访问可能耗时或阻塞: 互斥锁
 6. 注意: 持锁或处于临界区期间不得调用会阻塞的函数, 否则其他任务被无限拖延

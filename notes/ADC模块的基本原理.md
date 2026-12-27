@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[STM32](./STM32.md) / 9. ADC / 9.2 ADC模块的基本原理
+[STM32](./STM32.md) / 9. ADC / 9.2 ADC 模块的基本原理
 
-# ADC模块的基本原理
+# ADC 模块的基本原理
 
 每一个ADC可以同时测量多路信号, 通过采样开关控制每个信号是否被传输到ADC中, 整个过程如下:
 

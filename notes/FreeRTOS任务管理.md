@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.2 任务管理
+[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.2 FreeRTOS 任务管理
 
-# 任务管理
+# FreeRTOS 任务管理
 
 1. 任务: 一个无限循环函数加一块独立栈, 经 xTaskCreate(函数指针, 名称, 栈深度, 参数, 优先级, 句柄) 创建, 静态版为 xTaskCreateStatic
 2. 任务状态

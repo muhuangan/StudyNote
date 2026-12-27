@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.1 内存管理
+[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.1 FreeRTOS 内存管理
 
-# 内存管理
+# FreeRTOS 内存管理
 
 1. 管理对象: 任务栈, 任务控制块, 队列, 软件定时器等内核对象的存储, 动态创建时从堆分配, 静态创建时由调用者提供内存
 2. 两种创建方式

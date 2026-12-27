@@ -7,9 +7,9 @@ tags:
 archived: false
 ---
 
-[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.4 软件定时器
+[Robo Master电控](./robomaster.md) / 4. FreeRTOS / 4.4 FreeRTOS 软件定时器
 
-# 软件定时器
+# FreeRTOS 软件定时器
 
 1. 定义: 由内核维护的定时器对象, 到期后执行一次回调, 数量不受硬件定时器通道限制
 2. 守护任务: 定时器命令队列与全部回调都由守护任务(软件定时器任务)处理, 回调运行在任务上下文, 精度为一个 tick

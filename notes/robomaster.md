@@ -18,8 +18,8 @@ archived: false
 ## 2. CAN通信
 
 - 2.1 [CAN通信](./CAN通信.md)
-    - 2.1.1 [物理信号层](./CAN通信的物理信号层.md)
-    - 2.1.2 [链路传输层](./CAN通信的链路传输层.md)
+    - 2.1.1 [CAN 通信的物理信号层](./CAN通信的物理信号层.md)
+    - 2.1.2 [CAN 通信的链路传输层](./CAN通信的链路传输层.md)
 
 ## 3. PID控制
 
@@ -31,12 +31,12 @@ archived: false
 
 ## 4. FreeRTOS
 
-- 4.1 [内存管理](./FreeRTOS内存管理.md)
-- 4.2 [任务管理](./FreeRTOS任务管理.md)
-- 4.3 [队列管理](./FreeRTOS队列管理.md)
-- 4.4 [软件定时器](./FreeRTOS软件定时器.md)
-- 4.5 [中断管理](./FreeRTOS中断管理.md)
-- 4.6 [资源管理](./FreeRTOS资源管理.md)
+- 4.1 [FreeRTOS 内存管理](./FreeRTOS内存管理.md)
+- 4.2 [FreeRTOS 任务管理](./FreeRTOS任务管理.md)
+- 4.3 [FreeRTOS 队列管理](./FreeRTOS队列管理.md)
+- 4.4 [FreeRTOS 软件定时器](./FreeRTOS软件定时器.md)
+- 4.5 [FreeRTOS 中断管理](./FreeRTOS中断管理.md)
+- 4.6 [FreeRTOS 资源管理](./FreeRTOS资源管理.md)
 
 ## 5. 底盘控制
 
