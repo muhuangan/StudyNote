@@ -54,7 +54,7 @@ $$x_{k+1} = x_k - H_f(x_k)^{-1} \nabla f(x_k)$$
 - 对光滑强凸函数, 在最优解附近具有局部二次收敛速度; 远离最优解时需阻尼 Newton (线搜索) 保证下降.
 - 当 Hessian 非正定或奇异时, 需修正 (如加正则项 $\mu I$ 的 Levenberg-Marquardt 方法).
 - 每步需求解 $n \times n$ 线性方程组, 单步代价 $O(n^3)$; 高维问题可用拟 Newton (BFGS/L-BFGS) 近似 Hessian.
-- 课件中的 Newton-Raphson 也用于求解非线性方程 $g(x)=0$: $x_{k+1}=x_k-J_g(x_k)^{-1}g(x_k)$.
+- Newton-Raphson 也用于求解非线性方程 $g(x)=0$: $x_{k+1}=x_k-J_g(x_k)^{-1}g(x_k)$.
 
 ## 固定迭代法
 

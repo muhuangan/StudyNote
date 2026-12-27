@@ -1,6 +1,6 @@
 ---
 created_at: "2026-12-25"
-updated_at: "2026-12-26"
+updated_at: "2026-12-27"
 tags:
     - 嵌入式
     - 微嵌
@@ -48,9 +48,9 @@ $$\text{MIPS} = \frac{f_{\text{MHz}}}{CPI}$$
 
 $$CPI = \sum_i \frac{IC_i}{IC} \times CPI_i$$
 
-教材例 2.1: 4 类指令的使用率和 CPI 分别为 $0.4 \times 2 + 0.3 \times 4 + 0.08 \times 2.5 + 0.22 \times 3 = 2.86$; 若 $f=100\text{MHz}$, 则 $\text{MIPS}=100/2.86 \approx 35$; 执行 $10^7$ 条指令需要 $T = 10^7 \times 2.86 / 10^8 = 0.286\text{s}$.
+例: 4 类指令的使用率和 CPI 分别为 $0.4 \times 2 + 0.3 \times 4 + 0.08 \times 2.5 + 0.22 \times 3 = 2.86$; 若 $f=100\text{MHz}$, 则 $\text{MIPS}=100/2.86 \approx 35$; 执行 $10^7$ 条指令需要 $T = 10^7 \times 2.86 / 10^8 = 0.286\text{s}$.
 
-## 教材习题中的计算示例
+## 计算示例
 
 某 40MHz 处理器的程序共 100000 条指令, 其中整数指令 45000 条 (CPI=1), 数据传送 32000 条 (CPI=2), 浮点 15000 条 (CPI=2), 控制 8000 条 (CPI=2):
 
